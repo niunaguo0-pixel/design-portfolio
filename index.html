@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林一 LIN YI — 视觉设计师 & 创意指导</title>
+<meta name="description" content="林一，独立视觉设计师与创意指导，专注品牌识别、包装设计与数字体验。">
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE7;
+    --paper-2:#EAE4D6;
+    --ink:#191714;
+    --ink-soft:#6F675A;
+    --line:rgba(25,23,20,.16);
+    --accent:#E0491F;
+    --serif:"Fraunces","Songti SC","STSong","SimSun",Georgia,serif;
+    --sans:"Archivo","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--paper)}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* grain overlay */
+  .grain{
+    position:fixed;inset:-50%;width:200%;height:200%;
+    pointer-events:none;z-index:9999;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 8s steps(10) infinite;
+  }
+  @keyframes grain{
+    0%,100%{transform:translate(0,0)}
+    20%{transform:translate(-2%,2%)}
+    40%{transform:translate(2%,-1%)}
+    60%{transform:translate(-1%,-2%)}
+    80%{transform:translate(1%,2%)}
+  }
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+  /* ===== nav ===== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(243,239,231,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s;
+  }
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .logo{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.02em}
+  .logo em{font-style:italic;color:var(--accent);font-weight:400}
+  .nav-links{display:flex;gap:clamp(16px,3vw,36px);font-size:14px;letter-spacing:.06em}
+  .nav-links a{position:relative;padding:4px 0;color:var(--ink)}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;
+    background:var(--accent);transform:scaleX(0);transform-origin:right;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .status{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.08em;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  }
+  .status .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ===== hero ===== */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding-top:140px;padding-bottom:56px;
+    position:relative;
+  }
+  .hero-meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12px;letter-spacing:.18em;color:var(--ink-soft);
+    text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(28px,5vh,56px);
+  }
+  .hero-title{
+    font-family:var(--serif);
+    font-size:clamp(44px,8.4vw,124px);
+    line-height:1.06;
+    font-weight:400;
+    letter-spacing:-.01em;
+  }
+  .hero-title .row{display:block;overflow:hidden}
+  .hero-title .row span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.22,1,.36,1) forwards}
+  .hero-title .row:nth-child(2) span{animation-delay:.12s}
+  .hero-title .row:nth-child(3) span{animation-delay:.24s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero-title em{font-style:italic;color:var(--accent)}
+  .hero-title .thin{font-weight:300}
+  .hero-sub{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+    margin-top:clamp(28px,4vh,48px);flex-wrap:wrap;
+  }
+  .hero-sub p{max-width:460px;color:var(--ink-soft);font-size:15px}
+  .hero-facts{display:flex;gap:clamp(24px,4vw,56px)}
+  .fact .num{font-family:var(--serif);font-size:clamp(26px,3vw,40px);font-weight:500;line-height:1}
+  .fact .num i{font-style:normal;color:var(--accent)}
+  .fact .lbl{font-size:12px;letter-spacing:.14em;color:var(--ink-soft);margin-top:6px}
+  .hero-side{
+    position:absolute;right:clamp(8px,2vw,28px);top:50%;transform:translateY(-50%);
+    writing-mode:vertical-rl;font-size:12px;letter-spacing:.5em;color:var(--ink-soft);
+    display:flex;align-items:center;gap:16px;
+  }
+  .hero-side::before{content:"";width:1px;height:72px;background:var(--line)}
+  .scroll-hint{
+    position:absolute;bottom:56px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.3em;color:var(--ink-soft);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-hint::after{
+    content:"";width:1px;height:44px;background:var(--ink-soft);
+    animation:drip 1.8s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== marquee ===== */
+  .marquee{
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    overflow:hidden;padding:18px 0;background:var(--paper);
+  }
+  .marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    font-family:var(--serif);font-size:clamp(18px,2.4vw,28px);font-weight:400;
+    white-space:nowrap;padding:0 28px;display:flex;align-items:center;gap:56px;
+  }
+  .marquee-track span i{font-style:normal;color:var(--accent);font-size:.7em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== section head ===== */
+  section{padding:clamp(80px,12vh,140px) 0}
+  .sec-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:clamp(36px,6vh,64px);
+  }
+  .sec-head h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);font-weight:500;letter-spacing:-.01em}
+  .sec-head h2 em{font-style:italic;font-weight:300;color:var(--ink-soft);font-size:.55em;margin-left:14px}
+  .sec-head .count{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,26px);color:var(--accent)}
+
+  /* ===== works ===== */
+  .works-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,40px);row-gap:clamp(48px,7vh,80px)}
+  .work{position:relative;cursor:pointer}
+  .work .frame{overflow:hidden;border-radius:2px;position:relative;background:var(--paper-2)}
+  .work .frame img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(.82);
+    transform:scale(1.02);
+    transition:transform 1s cubic-bezier(.22,1,.36,1),filter .6s;
+  }
+  .work:hover .frame img{transform:scale(1.07);filter:saturate(1.05)}
+  .work .frame::after{
+    content:"查看项目 ↗";
+    position:absolute;right:14px;bottom:14px;
+    background:var(--accent);color:var(--paper);
+    font-size:12px;letter-spacing:.1em;padding:8px 14px;border-radius:999px;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .35s,transform .35s;
+  }
+  .work:hover .frame::after{opacity:1;transform:translateY(0)}
+  .work .cap{display:flex;align-items:baseline;gap:14px;margin-top:16px}
+  .work .cap .no{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:15px}
+  .work .cap h3{font-size:19px;font-weight:600;letter-spacing:.02em}
+  .work .cap .tags{font-size:12px;color:var(--ink-soft);letter-spacing:.08em;margin-left:auto;text-align:right}
+  .w-7{grid-column:span 7}
+  .w-5{grid-column:span 5}
+  .w-6{grid-column:span 6}
+  .w-7 .frame{aspect-ratio:4/3}
+  .w-5 .frame{aspect-ratio:4/3.4}
+  .w-6 .frame{aspect-ratio:4/2.9}
+  .w-5,.w-6:nth-of-type(even){margin-top:clamp(0px,6vh,64px)}
+
+  /* ===== about ===== */
+  .about{background:var(--paper-2)}
+  .about-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+  .about-photo{position:relative}
+  .about-photo .frame{overflow:hidden;aspect-ratio:3/3.8}
+  .about-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+  .about-photo .tag{
+    position:absolute;left:-14px;bottom:28px;
+    background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:.2em;padding:10px 18px;
+  }
+  .about-text h3{
+    font-family:var(--serif);font-size:clamp(24px,2.8vw,38px);
+    font-weight:400;line-height:1.5;margin-bottom:28px;
+  }
+  .about-text h3 em{font-style:italic;color:var(--accent)}
+  .about-text p{color:var(--ink-soft);max-width:560px;margin-bottom:18px;font-size:15px}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--ink);margin-top:44px;
+  }
+  .stats div{padding:22px 18px 0;border-left:1px solid var(--line)}
+  .stats div:first-child{border-left:none;padding-left:0}
+  .stats .n{font-family:var(--serif);font-size:clamp(28px,3vw,44px);font-weight:500}
+  .stats .n i{font-style:normal;color:var(--accent)}
+  .stats .t{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin-top:4px}
+
+  /* ===== services ===== */
+  .svc{border-bottom:1px solid var(--line)}
+  .svc:first-of-type{border-top:1px solid var(--ink)}
+  .svc-row{
+    display:grid;grid-template-columns:90px 1fr 1.2fr auto;
+    gap:24px;align-items:center;
+    padding:clamp(26px,4vh,40px) 8px;
+    transition:background .35s,padding .35s;
+  }
+  .svc-row:hover{background:var(--paper-2);padding-left:24px}
+  .svc-row .no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink-soft);transition:color .3s}
+  .svc-row:hover .no{color:var(--accent)}
+  .svc-row h3{font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:.02em}
+  .svc-row p{font-size:14px;color:var(--ink-soft)}
+  .svc-row .arrow{font-size:22px;transition:transform .35s;color:var(--ink-soft)}
+  .svc-row:hover .arrow{transform:translateX(8px);color:var(--accent)}
+
+  /* ===== contact ===== */
+  .contact{text-align:left;position:relative}
+  .contact .big{
+    font-family:var(--serif);
+    font-size:clamp(38px,7vw,100px);
+    font-weight:400;line-height:1.15;letter-spacing:-.01em;
+  }
+  .contact .big em{font-style:italic;color:var(--accent)}
+  .mail{
+    display:inline-block;margin-top:clamp(28px,5vh,48px);
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(22px,3.6vw,44px);font-weight:400;
+    border-bottom:2px solid var(--ink);padding-bottom:8px;
+    transition:color .3s,border-color .3s;
+  }
+  .mail:hover{color:var(--accent);border-color:var(--accent)}
+  .contact-meta{
+    display:flex;gap:clamp(24px,4vw,64px);flex-wrap:wrap;
+    margin-top:clamp(40px,7vh,72px);
+    border-top:1px solid var(--line);padding-top:28px;
+  }
+  .contact-meta div .k{font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+  .contact-meta div .v{font-size:15px;margin-top:4px}
+
+  /* ===== footer ===== */
+  footer{
+    border-top:1px solid var(--ink);
+    padding:26px 0;
+  }
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:12px}
+  .foot .top{cursor:pointer;letter-spacing:.1em}
+  .foot .top:hover{color:var(--accent)}
+
+  /* ===== reveal ===== */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}
+  .reveal.d2{transition-delay:.2s}
+
+  /* ===== responsive ===== */
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-side{display:none}
+    .works-grid{grid-template-columns:1fr}
+    .w-7,.w-5,.w-6{grid-column:span 1;margin-top:0}
+    .about-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stats div{border-left:none;padding-left:0}
+    .svc-row{grid-template-columns:48px 1fr auto}
+    .svc-row p{display:none}
+    .hero-sub{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">林一 <em>Lin Yi</em></a>
+    <nav class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+      <a href="#services">服务</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="status"><span class="dot"></span>接受新项目委托</div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-meta">
+      <span>作品集 · Portfolio 2020 — 2026</span>
+      <span>视觉设计师 & 创意指导 / 现居上海</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="row"><span>让每一个品牌，</span></span>
+      <span class="row"><span>都值得<em>被记住</em>。</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p>我是林一，独立视觉设计师与创意指导。专注品牌识别、包装与数字体验设计——用克制而有温度的视觉语言，帮助品牌讲好自己的故事。</p>
+      <div class="hero-facts">
+        <div class="fact"><div class="num">06<i>+</i></div><div class="lbl">年设计经验</div></div>
+        <div class="fact"><div class="num">40<i>+</i></div><div class="lbl">交付项目</div></div>
+        <div class="fact"><div class="num">12<i>项</i></div><div class="lbl">设计奖项</div></div>
+      </div>
+    </div>
+    <div class="hero-side">视觉 · 品牌 · 创意</div>
+    <div class="scroll-hint">向下滑动</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>品牌识别 <i>✳</i> 包装设计 <i>✳</i> 数字体验 <i>✳</i> 艺术指导 <i>✳</i> 字体设计 <i>✳</i> 展览视觉 <i>✳</i></span>
+      <span>品牌识别 <i>✳</i> 包装设计 <i>✳</i> 数字体验 <i>✳</i> 艺术指导 <i>✳</i> 字体设计 <i>✳</i> 展览视觉 <i>✳</i></span>
+    </div>
+  </div>
+
+  <!-- WORKS -->
+  <section id="works" class="wrap">
+    <div class="sec-head reveal">
+      <h2>精选作品<em>Selected Works</em></h2>
+      <span class="count">(06)</span>
+    </div>
+    <div class="works-grid">
+      <article class="work w-7 reveal">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Minimalist%20brand%20identity%20design%20for%20a%20premium%20Chinese%20tea%20brand%2C%20elegant%20logo%20embossed%20on%20cream%20rice%20paper%20packaging%2C%20ceramic%20teaware%2C%20warm%20beige%20and%20ink%20black%20palette%2C%20soft%20natural%20light%2C%20editorial%20flat%20lay%20photography%2C%20high-end%20design%20portfolio&image_size=landscape_4_3" alt="山隐茶事 品牌识别"></div>
+        <div class="cap"><span class="no">01</span><h3>山隐茶事</h3><span class="tags">品牌识别 / 包装 · 2026</span></div>
+      </article>
+      <article class="work w-5 reveal d1">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Clean%20mobile%20app%20UI%20design%20presentation%2C%20three%20floating%20smartphone%20screens%20showing%20an%20elegant%20meditation%20and%20tides%20app%20interface%20in%20cream%20and%20deep%20blue%20tones%2C%20soft%20shadows%20on%20warm%20beige%20studio%20background%2C%20professional%20portfolio%20mockup&image_size=landscape_4_3" alt="汐潮 App 体验设计"></div>
+        <div class="cap"><span class="no">02</span><h3>汐潮 App</h3><span class="tags">数字产品 / 交互 · 2025</span></div>
+      </article>
+      <article class="work w-5 reveal">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Experimental%20typography%20poster%20series%20with%20bold%20Chinese%20calligraphy%20characters%20and%20Latin%20letters%2C%20black%20ink%20on%20cream%20paper%2C%20Swiss%20grid%20layout%2C%20prints%20leaning%20against%20a%20concrete%20studio%20wall%2C%20art%20direction%20photography&image_size=portrait_4_3" alt="字在 实验海报"></div>
+        <div class="cap"><span class="no">03</span><h3>字在</h3><span class="tags">海报 / 字体实验 · 2025</span></div>
+      </article>
+      <article class="work w-7 reveal d1">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Luxury%20skincare%20packaging%20design%2C%20matte%20ceramic%20bottles%20with%20minimal%20typography%2C%20sculptural%20composition%20with%20stones%2C%20warm%20neutral%20tones%2C%20dramatic%20soft%20lighting%2C%20high-end%20product%20photography&image_size=landscape_4_3" alt="素然护肤 包装"></div>
+        <div class="cap"><span class="no">04</span><h3>素然护肤</h3><span class="tags">包装 / 视觉系统 · 2024</span></div>
+      </article>
+      <article class="work w-6 reveal">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Abstract%203D%20render%20artwork%2C%20flowing%20silk-like%20organic%20forms%20in%20vermilion%20red%20and%20cream%20colors%2C%20soft%20studio%20lighting%2C%20minimalist%20digital%20art%2C%20high%20detail%2C%20gallery%20quality&image_size=landscape_4_3" alt="褶皱之间 3D 艺术"></div>
+        <div class="cap"><span class="no">05</span><h3>褶皱之间</h3><span class="tags">3D 视觉 / 艺术 · 2024</span></div>
+      </article>
+      <article class="work w-6 reveal d1">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Minimalist%20art%20exhibition%20space%20with%20large%20typography%20installation%20on%20white%20walls%2C%20warm%20ambient%20lighting%2C%20visitor%20silhouette%2C%20architectural%20interior%20photography%2C%20editorial%20style&image_size=landscape_4_3" alt="回声 展览视觉"></div>
+        <div class="cap"><span class="no">06</span><h3>回声展览</h3><span class="tags">展览 / 空间导视 · 2023</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <div class="frame"><img loading="lazy" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Portrait%20of%20a%20young%20Chinese%20woman%20designer%20in%20a%20minimal%20studio%2C%20black%20turtleneck%2C%20soft%20window%20light%2C%20editorial%20photography%2C%20warm%20neutral%20background%2C%20confident%20calm%20expression&image_size=portrait_4_3" alt="林一 肖像"></div>
+        <span class="tag">LIN YI · 林一</span>
+      </div>
+      <div class="about-text reveal d1">
+        <h3>好的设计不是装饰，<br>而是品牌与世界<em>沟通的方式</em>。</h3>
+        <p>六年来，我与茶饮、美妆、文化与科技领域的品牌合作，从一张名片到一整个展览空间，构建完整而一致的视觉体验。我相信克制的设计更有力量——少一点喧哗，多一点耐看的细节。</p>
+        <p>我的工作方式：先理解生意与人，再谈美学。每个项目都从一次深入的对话开始，以可落地、可持续生长的视觉系统结束。</p>
+        <div class="stats">
+          <div><div class="n">06<i>+</i></div><div class="t">年经验</div></div>
+          <div><div class="n">40<i>+</i></div><div class="t">合作项目</div></div>
+          <div><div class="n">12<i>项</i></div><div class="t">设计奖项</div></div>
+          <div><div class="n">08<i>个</i></div><div class="t">服务行业</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <div class="sec-head reveal">
+      <h2>服务范围<em>Services</em></h2>
+      <span class="count">(04)</span>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-row">
+        <span class="no">01</span>
+        <h3>品牌识别</h3>
+        <p>品牌策略 · 标志设计 · VI 系统 · 品牌规范手册</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-row">
+        <span class="no">02</span>
+        <h3>包装设计</h3>
+        <p>包装结构 · 视觉设计 · 印刷工艺 · 系列化延展</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-row">
+        <span class="no">03</span>
+        <h3>数字体验</h3>
+        <p>网站设计 · App 界面 · 交互原型 · 设计系统</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-row">
+        <span class="no">04</span>
+        <h3>艺术指导</h3>
+        <p>摄影指导 · 展览视觉 · 空间导视 · 创意咨询</p>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact wrap">
+    <div class="reveal">
+      <p class="big">有一个想法？<br>让我们聊聊<em>你的项目</em>。</p>
+      <a class="mail" href="mailto:hello@linyi.design">hello@linyi.design</a>
+    </div>
+    <div class="contact-meta reveal d1">
+      <div><div class="k">微信</div><div class="v">linyi-design</div></div>
+      <div><div class="k">小红书</div><div class="v">@林一的设计笔记</div></div>
+      <div><div class="k">Behance</div><div class="v">behance.net/linyi</div></div>
+      <div><div class="k">常驻城市</div><div class="v">上海 · 可远程协作</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> 林一 LIN YI · 用心设计于上海</span>
+    <span class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部 ↑</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
